@@ -1,0 +1,13 @@
+{
+  "name": "Smart Canteen Local",
+  "short_name": "Canteen",
+  "description": "A simple local canteen sales and expense tracker.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f6f4",
+  "theme_color": "#146c56",
+  "icons": [
+    { "src": "/icons/pwa-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/pwa-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  
+  <circle cx="50" cy="50" r="45" fill="#FF6B35" />
+  
+  <text x="50%" y="55%" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="36" font-weight="bold" dy=".1em">SC</text>
+</svg>

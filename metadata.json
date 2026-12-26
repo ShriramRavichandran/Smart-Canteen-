@@ -1,0 +1,6 @@
+{
+  "name": "Smart Canteen",
+  "description": "Mobile-friendly business management system for Indian canteens and snacks stalls with daily sales closing, food items, price history, and profit analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

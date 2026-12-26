@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#146c56">
+    <meta name="description" content="A simple local canteen sales and expense tracker.">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="/styles.css">
+    <title>Smart Canteen Local</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">LOCAL CANTEEN MANAGER</p>
+          <h1>Smart Canteen</h1>
+        </div>
+        <span class="local-badge">Saved to this laptop</span>
+      </header>
+
+      <nav class="tabs" aria-label="Main sections">
+        <button class="tab active" data-tab="home">Overview</button>
+        <button class="tab" data-tab="sales">Sales</button>
+        <button class="tab" data-tab="menu">Menu items</button>
+        <button class="tab" data-tab="expenses">Expenses</button>
+        <button class="tab" data-tab="reports">Reports</button>
+      </nav>
+
+      <main>
+        <section class="page active" id="page-home">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">TODAY</p>
+              <h2>Your overview</h2>
+            </div>
+            <button class="button secondary" id="refresh-today">Refresh</button>
+          </div>
+          <div class="cards">
+            <article class="card"><span>Sales revenue</span><strong id="today-revenue">—</strong></article>
+            <article class="card"><span>Expenses</span><strong id="today-expenses">—</strong></article>
+            <article class="card"><span>After expenses</span><strong id="today-net">—</strong></article>
+            <article class="card"><span>Sales recorded</span><strong id="today-count">—</strong></article>
+          </div>
+          <p class="hint">“After expenses” is sales revenue minus recorded expenses; it does not include ingredient or preparation costs.</p>
+          <div class="panel">
+            <div class="panel-heading"><h3>Recent sales</h3><button class="text-button" data-go="sales">View sales</button></div>
+            <div id="recent-sales" class="list"></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-sales">
+          <div class="page-heading">
+            <div><p class="eyebrow">RECORD KEEPING</p><h2>Sales</h2></div>
+          </div>
+          <div class="panel">
+            <h3>Record a sale</h3>
+            <form id="sale-form">
+              <div class="form-grid">
+                <label>Date<input type="date" name="sold_on" required></label>
+                <label>Note <span class="optional">(optional)</span><input name="note" maxlength="500" placeholder="e.g. Lunch counter"></label>
+              </div>
+              <div class="panel-heading line-heading"><h4>Items</h4><button type="button" class="button secondary small" id="add-sale-line">Add item</button></div>
+              <div id="sale-lines"></div>
+              <div class="sale-total">Total <strong id="sale-total">₹0.00</strong></div>
+              <button class="button primary" type="submit">Save sale</button>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><h3>Recent sales</h3><label class="inline-label">Date<input type="date" id="sales-date"></label></div>
+            <div id="sales-list" class="list"></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-menu">
+          <div class="page-heading">
+            <div><p class="eyebrow">WHAT YOU SELL</p><h2>Menu items</h2></div>
+          </div>
+          <div class="panel">
+            <h3 id="menu-form-heading">Add a menu item</h3>
+            <form id="menu-form">
+              <input type="hidden" name="id">
+              <div class="form-grid three">
+                <label>Item name<input name="name" required maxlength="120" placeholder="e.g. Tea"></label>
+                <label>Category <span class="optional">(optional)</span><input name="category" maxlength="80" placeholder="e.g. Drinks"></label>
+                <label>Selling price<input name="price" type="number" min="0" step="0.01" required placeholder="0.00"></label>
+              </div>
+              <div class="form-actions"><button class="button primary" type="submit" id="menu-submit">Add item</button><button class="button secondary hidden" type="button" id="menu-cancel">Cancel edit</button></div>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><h3>Your menu</h3><label class="check-label"><input type="checkbox" id="show-archived"> Show archived</label></div>
+            <div id="menu-list" class="list"></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-expenses">
+          <div class="page-heading">
+            <div><p class="eyebrow">DAY-TO-DAY COSTS</p><h2>Expenses</h2></div>
+          </div>
+          <div class="panel">
+            <h3>Record an expense</h3>
+            <form id="expense-form">
+              <div class="form-grid">
+                <label>Date<input type="date" name="spent_on" required></label>
+                <label>Expense name<input name="name" required maxlength="120" placeholder="e.g. Electricity"></label>
+                <label>Category <span class="optional">(optional)</span><input name="category" maxlength="80" placeholder="e.g. Bills"></label>
+                <label>Amount<input name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
+              </div>
+              <label>Note <span class="optional">(optional)</span><input name="note" maxlength="500" placeholder="Add a short note"></label>
+              <button class="button primary" type="submit">Save expense</button>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><h3>Expenses</h3><label class="inline-label">From<input type="date" id="expense-start"></label><label class="inline-label">To<input type="date" id="expense-end"></label></div>
+            <div id="expense-list" class="list"></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-reports">
+          <div class="page-heading">
+            <div><p class="eyebrow">YOUR RECORDS</p><h2>Reports</h2></div>
+            <button class="button secondary" id="print-report">Print / Save PDF</button>
+          </div>
+          <div class="panel">
+            <div class="form-grid report-filters">
+              <label>From<input type="date" id="report-start"></label>
+              <label>To<input type="date" id="report-end"></label>
+              <button class="button primary align-end" id="load-report" type="button">Show report</button>
+            </div>
+          </div>
+          <div id="report-print">
+            <div class="cards report-cards">
+              <article class="card"><span>Sales revenue</span><strong id="report-revenue">—</strong></article>
+              <article class="card"><span>Expenses</span><strong id="report-expenses">—</strong></article>
+              <article class="card"><span>After expenses</span><strong id="report-net">—</strong></article>
+              <article class="card"><span>Sales recorded</span><strong id="report-count">—</strong></article>
+            </div>
+            <div class="panel">
+              <h3>Daily sales</h3>
+              <div id="daily-report" class="list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div id="notice" role="status" aria-live="polite"></div>
+      <div id="receipt" class="receipt"></div>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
