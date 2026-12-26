@@ -119,7 +119,7 @@ This architecture already establishes a strong foundation for a scalable canteen
 
 # Run the local app without Node.js or Java
 
-The separate [`local-app`](./local-app/README.md) is a small Python + PostgreSQL version for local canteen records. It uses a simplified interface, stores data in a PostgreSQL database on this laptop, and supports browser print-to-PDF. Android use is through a secure-origin PWA, not a native APK.
+The separate [`local-app`](./local-app/README.mdhttp://127.0.0.1:8000/) is a small Python + PostgreSQL version for local canteen records. It uses a simplified interface, stores data in a PostgreSQL database on this laptop, and supports browser print-to-PDF. Android use is through a secure-origin PWA, not a native APK.
 
 # Run and deploy your AI Studio app
 
